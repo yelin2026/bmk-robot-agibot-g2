@@ -70,9 +70,13 @@ python tools/build_g2_wuji.py --assets <assets_root> --genie-cfg <genie_sim>/sou
 <isaac python> tools/hand_subtests.py --usd <assets_root>/robot/G2_crsB_sharpa/robot_full_body_collision.usda --out /tmp/hs --hand sharpa
 ```
 
+The genie robot configs these scripts write (`G2_crsB_90d_sharpa_wbc.json`, `G2_crsB_90d_wuji_wbc.json`) are already
+committed in genie_sim_maxinsights (`source/geniesim_benchmark/src/geniesim_benchmark/app/robot_cfg/`, commit ae3bd24):
+with that genie_sim you only need the robot assets; rerunning the scripts rewrites the same files.
+
 The `--card-template` card is `<out>/artifacts/s3_robot/robot_card.json` of any create_bmk project with the default
-G2 (the hand's card reuses its reach grids). The genie robot config is written into your genie_sim checkout: copy it to
-the genie_sim copy your sim hosts run. The synergy tables in `data/dexhand/` are the tested ones; recompute them only to
+G2 (the hand's card reuses its reach grids). The genie robot config is (re)written into your genie_sim checkout: copy it to the genie_sim copy
+your sim hosts run. The synergy tables in `data/dexhand/` are the tested ones; recompute them only to
 change the pinch model (`tools/hand_synergy.py <sharpa|wuji> <right|left> <out>`, `tools/sharpa_synergy.py`).
 
 ## 3. Use it in your BMK scene
