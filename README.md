@@ -24,11 +24,16 @@ bmk_robot_agibot_g2/            the plugin package
   plugin.py                     presets g2 / g2_sharpa / g2_wuji, project finalisation (hand files, grip forces)
   hands.py                      hand presets: robot files, links, forces, side-grasp limit; s1b rig; hand_model.json
   data/dexhand/*.json           pinch synergy tables per hand and side (inputs of the build scripts)
+  curobo_env.py, curobo_planner.py   cuRobo world from a task USD (cuboids / meshes) + R1 Pro robot cfg, MotionGen process
+  curobo_s5_env.py                   cuRobo voxel-shell world / kinematics for layout pre-checks
+  data/r1pro_curobo_spheres.json, data/r1pro.json   R1 Pro collision spheres and robot config used by the above
+                                COPIES of bmk-robot-galaxea-r1pro (so this repo can be used alone); keep both in sync
 tools/
   build_g2_sharpa.py            G2 crsB 90d + Sharpa Wave -> robot/G2_crsB_sharpa/ + genie robot cfg
   build_g2_wuji.py              genie G2_crsB_wuji -> robot/G2_crsB_wuji_pinch/ + genie robot cfg (experimental)
   hand_synergy.py, sharpa_synergy.py   recompute the synergy tables (only to change the pinch model)
   hand_fk.py, sharpa_fk.py, hand_specs.py   hand kinematics used by the above
+  curobo_spheres.py             R1 Pro cuRobo spheres export (copy of bmk-robot-galaxea-r1pro)
   hand_subtests.py              Isaac sub-tests: load, drive sweep vs the mimic model, s1b hold / carry with the rig
 projects/                       project templates: dex_* (Sharpa: GRS-1/2/3, PLC-1/2/3), wuji_* (Wuji)
 examples/site.example.yaml      EXAMPLE site config (hosts / paths are placeholders)
