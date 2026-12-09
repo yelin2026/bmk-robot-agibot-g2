@@ -3,6 +3,7 @@
 # Add layout.host / physics.host (a host of your site config) to run s5 / s1b remotely.
 # PLC-1 灵巧手：购物车里的可乐放回货架（站立，无空中翻转）
 # 12-07 Sharpa Wave 灵巧手验证（bmk_robot_agibot_g2/hands.py, robot.hand: sharpa），派生自 projects/nine_cart_plc1.yaml
+# 12-08 23:00 mm-dev8 (gpu8b) run: 12 layouts per task, accept --no-probe-first
 name: dex_plc1_g2m
 out: '{assets_root}/bmkgen_out/20261207_sharpa/dex_plc1_g2m'
 path_map:
@@ -46,12 +47,14 @@ tasks:
     en:
     - Take the cola out of the shopping cart and put it on the shelf.
 layout:
-  per_task: 6
+  per_task: 12
   min_layouts: 5
   n_try: 3000
   place_reach_max_m: 0.95
   verify_rounds: 6
+  host: gpu8b
 physics:
+  host: gpu8b
 accept:
   oracle:
     port_base: 23750
